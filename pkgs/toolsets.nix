@@ -109,6 +109,12 @@ let
       ruff
     ];
 
+    # racket for conjure, raco for the run keys, the server with its packages
+    racket = [
+      racket
+      racket-langserver
+    ];
+
     rust = [
       cargo
       rust-analyzer
@@ -158,7 +164,7 @@ tools
 
     # keep-sorted start
     cxx = minimal ++ tools.cxx ++ debug;
-    fun = minimal ++ tools.agda ++ tools.fun ++ debug;
+    fun = minimal ++ tools.agda ++ tools.fun ++ tools.racket ++ debug;
     go = minimal ++ tools.go ++ debug;
     python = minimal ++ tools.python;
     rust = minimal ++ tools.rust ++ debug;
