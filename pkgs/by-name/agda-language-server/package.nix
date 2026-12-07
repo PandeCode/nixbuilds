@@ -42,9 +42,10 @@ let
       };
 
       # the .cabal file is generated from package.yaml. it pins network-simple
-      # 0.4.2, nixpkgs has a newer one
+      # 0.4.2 and agda 2.8.0 exactly, nixpkgs has newer ones (agda 2.8.0.2)
       prePatch = ''
-        sed -i 's/network-simple == 0.4.2/network-simple/' package.yaml
+        sed -i -e 's/network-simple == 0.4.2/network-simple/' \
+          -e 's/Agda == 2.8.0$/Agda >= 2.8.0 \&\& < 2.9/' package.yaml
         hpack
       '';
 
