@@ -4,8 +4,8 @@
   "bitwarden-password-manage" = {
     name = "Bitwarden Password Manager";
     id = "nngceckbapebfimnlniiiahkandclblb";
-    version = "2026.11.0";
-    hash = "sha256-W7/EQcarOCqGd7EzrqP8P/K67XzP5usbFhcbQpiTc/I=";
+    version = "2026.11.1";
+    hash = "sha256-4jEqe2j1kV4TiN6NbpUsddLp/HahUcuWWJ9YTDMjJPI=";
   };
 
   "cc++-devtools-support-dwa" = {
@@ -95,8 +95,8 @@
   "ublock-origin" = {
     name = "uBlock Origin";
     id = "hifpfkolgdolnmfmncmfocfiiaofjikk";
-    version = "1.76.6";
-    hash = "sha256-iDHK1J6sOsPYXSwy1IoyjGPhUuqJDNsiI8d/W3wOeDc=";
+    version = "1.77.4";
+    hash = "sha256-/lxu2cbt+vDc4c/4dbJin2R75AuKxXHBpfj+zo0i5cQ=";
     github = "gorhill/uBlock";
     asset = "uBlock0_@version@.chromium.zip";
   };

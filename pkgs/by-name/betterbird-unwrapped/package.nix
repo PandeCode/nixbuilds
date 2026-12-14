@@ -13,7 +13,7 @@
 }:
 
 let
-  version = "153.7.0esr-bb13";
+  version = "153.9.0esr-bb15";
   # a thunderbird- name gets the wrapper's mail categories and mime types
   libName = "thunderbird-betterbird-${version}";
 
@@ -28,7 +28,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-${version}.en-US.linux-x86_64.tar.xz";
-    hash = "sha256-FF0Ho0/AW7pQpBstk7xXaS4GkOV+b9nKQTwvy2QsOTQ=";
+    hash = "sha256-4ApGMELKvFsSlmlTkwKqX/ohtNEXBdNwnolZzXAPGW4=";
   };
 
   nativeBuildInputs = [
