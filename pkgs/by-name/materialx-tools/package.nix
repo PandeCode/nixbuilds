@@ -15,7 +15,7 @@
 materialx.overrideAttrs (
   finalAttrs: prev: {
     pname = "materialx-tools";
-    version = "1.39.5";
+    version = "1.39.6";
 
     # NanoGUI, ImGui and imgui-node-editor come in as submodules
     src = fetchFromGitHub {
@@ -23,7 +23,7 @@ materialx.overrideAttrs (
       repo = "MaterialX";
       tag = "v${finalAttrs.version}";
       fetchSubmodules = true;
-      hash = "sha256-a08zqLkjBOPO2AADd7H4yDIfyfah65+WFt0DyJcHgGI=";
+      hash = "sha256-ta2zLu2hslQj/Qum4zkjA41/btdDrglJa9MR9J322Fc=";
     };
 
     # both file dialogs popen zenity by name

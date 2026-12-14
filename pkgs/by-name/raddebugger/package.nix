@@ -16,13 +16,13 @@
 clangStdenv.mkDerivation {
   pname = "raddebugger";
   # linux fixes land on master between the alpha tags
-  version = "0.9.29-alpha-unstable-2026-11-04";
+  version = "0.9.29-alpha-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "EpicGames";
     repo = "raddebugger";
-    rev = "5b0d5f67a46af5fffa52322e95a116dabf393103";
-    hash = "sha256-fmFGAI2MCvvWAJ1GgmQ3rZOw5ocU+FzRpYSQeUH/z0o=";
+    rev = "1a7aa6ca98a101918d3c509d2d670b2872d4c662";
+    hash = "sha256-b9kw3uWXeyamF85oboT/Pl0yFfY344/Osb84U7s6TnY=";
   };
 
   strictDeps = true;
