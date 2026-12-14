@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # bumps every package that can find its own new version. run it in
 # `nix develop`; the update workflow runs it every week. a package that
-# fails is reported and skipped, the rest still update
+# fails to update or to build its new version is reported and stays at its
+# old version, the rest still update
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit
 
@@ -10,11 +11,24 @@ run() {
 	echo "== $1"
 	local before
 	before=$(git diff --name-only -- pkgs)
-	if ! "${@:2}"; then
-		failed+=("$1")
-		# whatever it changed before failing goes back, so the rest still merge
-		comm -13 <(echo "$before") <(git diff --name-only -- pkgs) | xargs -r git checkout --
+	if "${@:2}" && changed "$before" | build; then
+		return
 	fi
+	failed+=("$1")
+	# whatever it changed goes back, so the rest still merge
+	changed "$before" | xargs -r git checkout --
+}
+
+# files under pkgs changed since the list in $1
+changed() {
+	comm -13 <(echo "$1") <(git diff --name-only -- pkgs)
+}
+
+# builds the packages whose files are listed on stdin
+build() {
+	local attrs
+	mapfile -t attrs < <(sed -n 's|^pkgs/by-name/\([^/]*\)/.*|.#\1|p' | sort -u)
+	((${#attrs[@]} == 0)) || nix build --no-link "${attrs[@]}"
 }
 
 # releases on github

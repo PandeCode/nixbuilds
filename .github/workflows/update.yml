@@ -43,22 +43,28 @@ jobs:
       - name: Update inputs
         run: nix flake update 2>&1 | tee -a "$RUNNER_TEMP/log"
 
-      # a package that can't update is listed in the pr, not a failed run
+      # a package that can't update or build its new version stays at the
+      # old one and is listed in the pr, not a failed run
       - name: Update packages
         run: nix develop --command pkgs/update.sh 2>&1 | tee -a "$RUNNER_TEMP/log" || true
         env:
           # nix-update asks github for releases; this keeps it under the limit
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # the pr's own checks don't run for a pr made here, so build first
+      # the pr's own checks don't run for a pr made here, so build first. a
+      # check that still fails, like one the new nixpkgs broke, is listed in
+      # the pr too
       - name: Build packages and checks
-        run: nix flake check --keep-going
+        run: |
+          nix flake check --keep-going 2>&1 | tee "$RUNNER_TEMP/checks" ||
+            echo "failed: nix flake check, the run log has why" >>"$RUNNER_TEMP/checks"
 
       - name: Describe
         run: |
           {
             echo '```'
             grep -E "Updated input|^ .*' \([0-9-]+\)$|^Update |: .* -> |^failed:" "$RUNNER_TEMP/log" || true
+            grep -oE "failed to build attribute '[^']*'|^failed: .*" "$RUNNER_TEMP/checks" || true
             echo '```'
           } >"$RUNNER_TEMP/body.md"
 
