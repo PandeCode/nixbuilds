@@ -31,6 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
   # weekly bot) refreshes it with the source instead of leaving it behind
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
+    # newer rill builds its own libwayland from a lazy dependency, which a
+    # plain `zig build --fetch` leaves out and the build can't download
+    fetchAll = true;
     hash = "sha256-rOsFulT8MvLIB5UEySl2biLoyMxTUCVbWbIkz4pZ/go=";
   };
 
