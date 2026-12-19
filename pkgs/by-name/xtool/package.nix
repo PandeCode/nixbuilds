@@ -23,11 +23,11 @@
 
 let
   pname = "xtool";
-  version = "1.24.0";
+  version = "1.25.1";
 
   src = fetchurl {
     url = "https://github.com/xtool-org/xtool/releases/download/${version}/xtool-x86_64.AppImage";
-    hash = "sha256-2/2dchbwd8hMFxtojEFzw3wjyna/f9GF0amuilPatZ8=";
+    hash = "sha256-PpqeS73xQ5KLO2X5M4Ls0+bCUDDH0mmLWf0mjz5NWW4=";
   };
 
   # the binary finds its bundled libs through $ORIGIN/../lib, so it stays out
@@ -38,11 +38,11 @@ let
   # only loads in a compiler at least as new as Xcode's own
   toolchain = stdenv.mkDerivation (finalAttrs: {
     pname = "swift-toolchain";
-    version = "6.4.3";
+    version = "6.4.4";
 
     src = fetchurl {
       url = "https://download.swift.org/swift-${finalAttrs.version}-release/ubuntu2404/swift-${finalAttrs.version}-RELEASE/swift-${finalAttrs.version}-RELEASE-ubuntu24.04.tar.gz";
-      hash = "sha256-lFbpW8v3OEnd5EyQ6UxuT3R/crNfcIket+qFYqKuogI=";
+      hash = "sha256-1Dxc11YoQRe2F//Hor+iYgc8J3frE8Ju9fL8aLbijvY=";
     };
 
     nativeBuildInputs = [ autoPatchelfHook ];
