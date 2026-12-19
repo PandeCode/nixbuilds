@@ -14,18 +14,18 @@ let
   platforms = {
     x86_64-linux = {
       platform = "manylinux_2_27_x86_64.manylinux_2_28_x86_64";
-      hash = "sha256-3xn4WY/ZC9vdW1vCrruWqbkFnL8vt0DIdO/0uup8CVU=";
+      hash = "sha256-3elg2OXNDYOACdfKIaBGZh2NaZKUn2hk3/Jnd3wctyU=";
     };
     aarch64-linux = {
       platform = "manylinux_2_27_aarch64.manylinux_2_28_aarch64";
-      hash = "sha256-xCMUdjG5ORmryly0qLXXCZcLyMH/B+dw7L3DnCtdSts=";
+      hash = "sha256-JyZlZyPpIyR0Iwrs8nkfXM2YqiOI86KLB2OLDIB2/A4=";
     };
   };
 in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "iree-compiler";
-  version = "3.14.0";
+  version = "3.15.0";
 
   src = fetchPypi {
     pname = "iree_base_compiler";
@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "iree-org";
     repo = "iree";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aj3ZJ8TGUZZuEE8KcBkPOId6Hhkciwh7Wn1glg1b/co=";
+    hash = "sha256-8kZFd0zLc/TuDUIlJ1IbJkGCGVdz11doFy3on9LbDpk=";
   };
 
   doInstallCheck = true;

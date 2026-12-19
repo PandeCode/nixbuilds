@@ -4,8 +4,8 @@
   "bitwarden-password-manage" = {
     name = "Bitwarden Password Manager";
     id = "nngceckbapebfimnlniiiahkandclblb";
-    version = "2026.11.1";
-    hash = "sha256-4jEqe2j1kV4TiN6NbpUsddLp/HahUcuWWJ9YTDMjJPI=";
+    version = "2026.11.2";
+    hash = "sha256-1qRWIrv8dIMds5dUNfT/51vdvz7dDHlFOwGGhmgZvOc=";
   };
 
   "cc++-devtools-support-dwa" = {
