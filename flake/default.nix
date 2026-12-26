@@ -71,7 +71,10 @@ in
         pkgs.jq
         pkgs.nix-init
         pkgs.nix-update
+        # uv works out versions for the python it finds
+        pkgs.python3
         pkgs.unzip
+        pkgs.uv
         self.formatter.${pkgs.stdenv.hostPlatform.system}
       ];
     };

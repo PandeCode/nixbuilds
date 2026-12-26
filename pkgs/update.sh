@@ -32,12 +32,12 @@ build() {
 }
 
 # releases on github
-for pkg in helium hyperfluent-grub-theme materialx-tools plymouth-theme-chain vscodium-server; do
+for pkg in helium hyperfluent-grub-theme materialx-tools plymouth-theme-chain suwayomi-koplugin suwayomi-server vscodium-server; do
 	run "$pkg" nix-update --flake "$pkg"
 done
 
 # no releases, or fixes land between tags, so the newest commit
-for pkg in plymouth-simulated-universe plymouth-theme-cat raddebugger rill wavedrom-rs; do
+for pkg in lncrawl-sources plymouth-simulated-universe plymouth-theme-cat raddebugger rill wavedrom-rs; do
 	run "$pkg" nix-update --flake --version=branch "$pkg"
 done
 
@@ -137,6 +137,44 @@ bump_github() {
 	sed -i "/owner = \"$owner\";/,/hash/{s|rev = \"[^\"]*\";|rev = \"$rev\";|;s|hash = \"sha256-[^\"]*\";|hash = \"$hash\";|}" "$file"
 }
 run iree iree
+
+# lightnovel-crawler from its releases, then the libraries in its wheels.json at
+# the versions pip would install for it
+lightnovel_crawler() {
+	local dir=pkgs/by-name/lightnovel-crawler
+	local old new source hash json locked name wheel
+	old=$(sed -n 's/^  version = "\(.*\)";$/\1/p' "$dir/package.nix")
+	new=$(curl -fsSL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+		https://api.github.com/repos/lncrawl/lightnovel-crawler/releases/latest | jq -r .tag_name) || return 1
+	new=${new#v}
+	[[ -n $new && $new != null ]] || return 1
+	source=$(nix flake prefetch --json "github:lncrawl/lightnovel-crawler/v$new") || return 1
+	if [[ $new != "$old" ]]; then
+		hash=$(jq -r .hash <<<"$source")
+		sed -i -e "s|^  version = \"$old\";|  version = \"$new\";|" \
+			-e "s|hash = \"sha256-[^\"]*\";|hash = \"$hash\";|" "$dir/package.nix"
+		echo "lightnovel-crawler: $old -> $new"
+	fi
+
+	locked=$(uv pip compile --quiet --no-config --no-header --no-annotate \
+		--default-index https://pypi.org/simple "$(jq -r .storePath <<<"$source")/pyproject.toml") || return 1
+	json=$(cat "$dir/wheels.json") || return 1
+	for name in $(jq -r 'keys[]' <<<"$json"); do
+		old=$(jq -r --arg n "$name" '.[$n].version' <<<"$json")
+		new=$(sed -n "s/^$name==//p" <<<"$locked")
+		[[ -n $new ]] || return 1
+		[[ $new == "$old" ]] && continue
+		wheel=$(curl -fsSL "https://pypi.org/pypi/$name/$new/json" | jq -ec '
+            [.urls[] | select(.filename | test("-none-any\\.whl$|-cp310-abi3-manylinux[^-]*x86_64\\.whl$"))][0]
+        ') || return 1
+		hash=$(nix hash convert --hash-algo sha256 --to sri "$(jq -r .digests.sha256 <<<"$wheel")") || return 1
+		json=$(jq --arg n "$name" --arg v "$new" --arg h "$hash" --argjson w "$wheel" \
+			'.[$n] = {version: $v, url: $w.url, hash: $h}' <<<"$json") || return 1
+		echo "$name: $old -> $new"
+	done
+	echo "$json" >"$dir/wheels.json"
+}
+run lightnovel-crawler lightnovel_crawler
 
 # chromium extensions: whatever file the store serves now, with the version
 # from its own manifest. chromium's version comes from this flake's nixpkgs,
