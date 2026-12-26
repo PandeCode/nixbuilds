@@ -25,8 +25,8 @@
   "dark-reader" = {
     name = "Dark Reader";
     id = "eimadpbcbfnmbkopoojfekhnkhdbieeh";
-    version = "4.9.135";
-    hash = "sha256-C3hXrpL9Ouq0KSu3VaoPEI3mtovBLxjQyH/nV83UCp0=";
+    version = "4.9.138";
+    hash = "sha256-f9fJvXjXpL/3iAdYoReXYbhUxti7BSxMemM+MYNuR3A=";
   };
 
   "desmodder-for-desmos" = {
@@ -39,8 +39,8 @@
   "enhancer-for-youtube" = {
     name = "Enhancer for YouTube";
     id = "ponfpcnoihfmfllpaingbgckeeldkhle";
-    version = "3.0.19";
-    hash = "sha256-0vw3iCq/F5muPwn7Ny4g8LBkKrmSspaCtBo2ATxULeQ=";
+    version = "3.0.19.1";
+    hash = "sha256-zygdWXnFjuykLYJTB3pI2sNN696VXRtogT6+nyO2tIE=";
   };
 
   "firenvim" = {
@@ -95,8 +95,8 @@
   "ublock-origin" = {
     name = "uBlock Origin";
     id = "hifpfkolgdolnmfmncmfocfiiaofjikk";
-    version = "1.77.4";
-    hash = "sha256-/lxu2cbt+vDc4c/4dbJin2R75AuKxXHBpfj+zo0i5cQ=";
+    version = "1.78.2";
+    hash = "sha256-JHOlwt6hJY315QmgrpUtYFyXDOqiIXDp5uPgH9l6iGM=";
     github = "gorhill/uBlock";
     asset = "uBlock0_@version@.chromium.zip";
   };

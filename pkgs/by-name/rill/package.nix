@@ -16,13 +16,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rill";
   # rill has no releases; pkgs/update.sh moves it to the newest commit
-  version = "0.8.0-unstable-2026-12-07";
+  version = "0.8.0-unstable-2026-12-23";
 
   src = fetchFromCodeberg {
     owner = "lzj15";
     repo = "rill";
-    rev = "bc96e73ca16d7845acf381a1bc78c91a3274d35e";
-    hash = "sha256-3ZqbbWdxtx7JWOy0WV55Kb2HsZiI7hiVRaAQAYj0PiQ=";
+    rev = "5560e15691b364208c1657af750703a30d4d1704";
+    hash = "sha256-xh9BCLQp8/gNzkGPNj9UGztYZ2mLUORA9HPaYXr/HrA=";
   };
 
   strictDeps = true;

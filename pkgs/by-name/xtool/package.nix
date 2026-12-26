@@ -23,11 +23,11 @@
 
 let
   pname = "xtool";
-  version = "1.25.1";
+  version = "1.26.0";
 
   src = fetchurl {
     url = "https://github.com/xtool-org/xtool/releases/download/${version}/xtool-x86_64.AppImage";
-    hash = "sha256-PpqeS73xQ5KLO2X5M4Ls0+bCUDDH0mmLWf0mjz5NWW4=";
+    hash = "sha256-HbUx053MluGNc2W5kPSAO4lrILu1wrTJqsTahgRg8m0=";
   };
 
   # the binary finds its bundled libs through $ORIGIN/../lib, so it stays out

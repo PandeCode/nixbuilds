@@ -8,7 +8,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "lncrawl-sources";
-  version = "0-unstable-2026-12-26";
+  version = "0.1.0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "lncrawl";
