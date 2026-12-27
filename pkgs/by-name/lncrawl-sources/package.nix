@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "lncrawl-sources";
-  version = "0-unstable-2026-12-26";
+  version = "0.1.6-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "lncrawl";
     repo = "sources";
-    rev = "e97d1e7af9a8d2b62da399e3c6b46bf65e158eab";
-    hash = "sha256-30uJoAdWrUFNguwq0IzfmGZjsEjLnCRI8LDHeVdva1k=";
+    rev = "93a8581b0eddf1f58164e96cfe5a3c01afb133ee";
+    hash = "sha256-u16ajzY+zCPtxHPto29jUdCl6xUxXIDccCo+4n1SKeo=";
     # saved pages of every site, for its own tests
     postFetch = "rm -rf $out/fixtures";
   };
