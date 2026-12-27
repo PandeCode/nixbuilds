@@ -37,7 +37,7 @@ for pkg in helium hyperfluent-grub-theme materialx-tools plymouth-theme-chain su
 done
 
 # no releases, or fixes land between tags, so the newest commit
-for pkg in lncrawl-sources plymouth-simulated-universe plymouth-theme-cat raddebugger rill wavedrom-rs; do
+for pkg in lncrawl-sources plymouth-simulated-universe plymouth-theme-cat raddebugger wavedrom-rs; do
 	run "$pkg" nix-update --flake --version=branch "$pkg"
 done
 
