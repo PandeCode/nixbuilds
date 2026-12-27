@@ -40,5 +40,14 @@ jobs:
       - name: Build packages and checks
         run: nix flake check --keep-going
 
+      # the chrome store only serves the newest version of an extension, so one
+      # that charon dropped can't be fetched again. a pin keeps main's there
+      - name: Pin chromium extensions in charon
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        run: |
+          out=$(nix build --no-link --print-out-paths .#chromium-extensions)
+          cachix push charon "$out"
+          cachix pin charon chromium-extensions "$out" --keep-days 90
+
       - name: Check devShell
         run: nix develop --command echo OK
