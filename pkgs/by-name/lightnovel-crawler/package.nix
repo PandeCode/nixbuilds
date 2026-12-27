@@ -97,14 +97,14 @@ in
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "lightnovel-crawler";
-  version = "4.15.2";
+  version = "4.15.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lncrawl";
     repo = "lightnovel-crawler";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i/lmgRebLwahq3q56Ylt9ejRR5syK481lGJPoW3LwyM=";
+    hash = "sha256-WfUfJ3IF20QlmzgVu7NZKB0SGTD/beg3r+3gZBFdayM=";
   };
 
   # the volume and .epub are added to a title cut to 255, the most a file name

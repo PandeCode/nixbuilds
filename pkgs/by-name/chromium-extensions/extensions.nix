@@ -95,8 +95,8 @@
   "ublock-origin" = {
     name = "uBlock Origin";
     id = "hifpfkolgdolnmfmncmfocfiiaofjikk";
-    version = "1.77.4";
-    hash = "sha256-/lxu2cbt+vDc4c/4dbJin2R75AuKxXHBpfj+zo0i5cQ=";
+    version = "1.78.2";
+    hash = "sha256-JHOlwt6hJY315QmgrpUtYFyXDOqiIXDp5uPgH9l6iGM=";
     github = "gorhill/uBlock";
     asset = "uBlock0_@version@.chromium.zip";
   };

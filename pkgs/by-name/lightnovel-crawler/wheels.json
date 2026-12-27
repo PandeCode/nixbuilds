@@ -5,19 +5,19 @@
     "hash": "sha256-F3KUM4P+7z6dMjTA95VaegPejM9LnXZaYdA/o5GL0jI="
   },
   "lncrawl-scraper": {
-    "version": "1.10.3",
-    "url": "https://files.pythonhosted.org/packages/0e/28/859085b5ff52065ad973fd823084326868927e0e77cb9c15a209e809a988/lncrawl_scraper-1.10.3-py3-none-any.whl",
-    "hash": "sha256-c/lViIv7/o7JZWg0XAA+b6wD/0Uv9OPcgJ6xleDok3E="
+    "version": "1.13.0",
+    "url": "https://files.pythonhosted.org/packages/8b/1c/77579552d3aef67404852bc00fe7df6cc3de2674e91ee70fb35507255463/lncrawl_scraper-1.13.0-py3-none-any.whl",
+    "hash": "sha256-ESPIXCz+JWK1y5ikTbzi6TLXtftRXVKiKaFKu7P1MGc="
   },
   "lncrawl-sourcelib": {
-    "version": "0.5.9",
-    "url": "https://files.pythonhosted.org/packages/23/2d/7e9ae03bda66d4745eb5c74ac928acf4b819841dab8a32fff9ba3d9a4cd0/lncrawl_sourcelib-0.5.9-py3-none-any.whl",
-    "hash": "sha256-/TC9C2NcNS+GuL/mD1eO/Do9T9uh2UCzqFQI5eWrzGE="
+    "version": "0.5.10",
+    "url": "https://files.pythonhosted.org/packages/f3/6c/68e0e993c0cdea575eb520a3343b9818b1688961a220bf2fb1b17684a4b5/lncrawl_sourcelib-0.5.10-py3-none-any.whl",
+    "hash": "sha256-IMdaCno+3Ug0Khz75AgwqR0ZzUyp7rFsRzjeQtZ3LoQ="
   },
   "lncrawl-translator": {
-    "version": "0.3.0",
-    "url": "https://files.pythonhosted.org/packages/dc/36/13681d94bcb158b6d71a41a2ae8d701080f90c261afab64be19df9a09b92/lncrawl_translator-0.3.0-py3-none-any.whl",
-    "hash": "sha256-839r0Xf13Z81psddrTOrWGPETWOHCvxtY4awxjV2tW8="
+    "version": "0.4.2",
+    "url": "https://files.pythonhosted.org/packages/96/41/d726abddec0cc6422ecbd99ece0c95fa1c5d1e5f4ad7a5d5a311e8398bad/lncrawl_translator-0.4.2-py3-none-any.whl",
+    "hash": "sha256-CwJeVZ7O1AO0aSOJ7qLVV54Xv1SSpcVbK0ieUEIn22E="
   },
   "python-box": {
     "version": "7.4.1",
