@@ -31,6 +31,10 @@ let
       buildInputs = old.buildInputs or [ ] ++ libs;
     });
 
+  # nixpkgs now fails a python package whose pname isn't its name on pypi,
+  # which are cmakelang and cmakelint for these two
+  withoutNameCheck = p: p.overridePythonAttrs { dontCheckPythonMetadata = true; };
+
   tools = with pkgs; {
     # keep-sorted start block=yes newline_separated=yes
     agda = [
@@ -52,8 +56,8 @@ let
       (withSystemLibs [ zstd ] asm-lsp)
       ccls
       clang-tools
-      cmake-format
-      cmake-lint
+      (withoutNameCheck cmake-format)
+      (withoutNameCheck cmake-lint)
       (withSystemLibs [ oniguruma ] neocmakelsp)
     ];
 
