@@ -1,5 +1,4 @@
-# language tools shared by my editors (hermes, libys), so both install the
-# same versions
+# language tools for my editor (hermes), grouped into profiles
 { pkgs }:
 
 let
